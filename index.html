@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abd Alrahman Alsaadi — Portfolio App</title>
+<meta name="description" content="Personal portfolio app of Abd Alrahman Alsaadi, Full-Stack Software Engineer from Damascus, Syria.">
+<meta name="theme-color" content="#070d1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#070d1f; --bg2:#0b1530; --card:rgba(255,255,255,.055);
+  --stroke:rgba(255,255,255,.11); --gold:#d4af37; --gold2:#f3d67b;
+  --text:#f4f6ff; --muted:#a7b0cc; --accent:#5b8cff;
+  --radius:22px; --nav-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(212,175,55,.16),transparent 60%),
+    radial-gradient(800px 600px at -10% 25%,rgba(91,140,255,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+  color:var(--text); min-height:100dvh; overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:26px 26px; mask-image:linear-gradient(180deg,black,transparent 45%)}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px calc(var(--nav-h) + 34px);position:relative}
+section{padding-top:34px;scroll-margin-top:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 40px);text-align:center}
+.avatar{width:118px;height:118px;margin:0 auto 18px;border-radius:36px;position:relative;
+  background:linear-gradient(145deg,#16265c,#0a1330);display:grid;place-items:center;
+  font-size:44px;font-weight:800;letter-spacing:1px;color:var(--gold2);
+  border:1px solid rgba(212,175,55,.45);
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 8px rgba(212,175,55,.06),inset 0 1px 0 rgba(255,255,255,.15);
+  animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(46,204,143,.12);border:1px solid rgba(46,204,143,.35);
+  color:#7be7bd;font-size:12.5px;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:#2ecc8f;box-shadow:0 0 0 0 rgba(46,204,143,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(46,204,143,0)}100%{box-shadow:0 0 0 0 rgba(46,204,143,0)}}
+h1{font-size:clamp(30px,8.4vw,40px);line-height:1.12;margin:16px 0 6px;font-weight:850}
+h1 .gold{background:linear-gradient(92deg,var(--gold2),var(--gold) 55%,#b8912a);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:16.5px;color:var(--muted);font-weight:600}
+.loc{margin-top:8px;color:var(--muted);font-size:14px}
+.loc .ar{color:var(--gold2)}
+.tagline{margin:18px auto 0;max-width:440px;color:#cdd6f2;font-size:15px;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.stat{background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:14px 6px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:21px;color:var(--gold2)}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+
+/* Buttons */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 10px;border-radius:18px;
+  font-size:15px;font-weight:750;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;border:1px solid transparent}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#b8912a);color:#1a1405;
+  box-shadow:0 14px 30px rgba(212,175,55,.28)}
+.btn-ghost{background:var(--card);border-color:var(--stroke);color:var(--text);backdrop-filter:blur(10px)}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* Section titles */
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head .bar{width:34px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head h2{font-size:21px;font-weight:800}
+.sec-head .ar{margin-inline-start:auto;color:var(--gold2);font-size:14px;font-weight:700}
+
+/* Skills */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:10px 15px;border-radius:999px;background:var(--card);border:1px solid var(--stroke);
+  font-size:13.5px;font-weight:650;backdrop-filter:blur(8px)}
+.chip.hot{border-color:rgba(212,175,55,.55);color:var(--gold2);background:rgba(212,175,55,.09)}
+.bars{margin-top:18px;display:grid;gap:13px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;gap:10px;font-size:13px;font-weight:650}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));
+  transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-row em{font-style:normal;color:var(--muted);text-align:right}
+
+/* Projects */
+.proj{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border:1px solid var(--stroke);border-radius:var(--radius);padding:20px;margin-bottom:14px;
+  backdrop-filter:blur(12px);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.proj.featured{border-color:rgba(212,175,55,.5);
+  background:linear-gradient(160deg,rgba(212,175,55,.13),rgba(255,255,255,.03) 55%)}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.proj h3{font-size:17.5px;font-weight:800;line-height:1.3}
+.badge{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:5px 10px;border-radius:999px}
+.proj p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:9px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.tag{font-size:11.5px;font-weight:700;color:#c9d6ff;background:rgba(91,140,255,.13);
+  border:1px solid rgba(91,140,255,.3);padding:5px 10px;border-radius:999px}
+.proj .links{display:flex;gap:10px;margin-top:16px}
+.proj .links a{flex:1;text-align:center;padding:12px;border-radius:14px;font-size:13.5px;font-weight:750;
+  text-decoration:none;background:rgba(255,255,255,.07);border:1px solid var(--stroke);color:var(--text)}
+.proj .links a.live{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:none}
+
+/* Link cards */
+.link-card{display:flex;align-items:center;gap:15px;padding:18px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--stroke);text-decoration:none;color:var(--text);
+  margin-bottom:12px;backdrop-filter:blur(12px);transition:transform .18s ease}
+.link-card:active{transform:scale(.98)}
+.link-card .ic{width:50px;height:50px;flex:none;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(212,175,55,.22),rgba(212,175,55,.06));
+  border:1px solid rgba(212,175,55,.4)}
+.link-card .ic svg{width:25px;height:25px}
+.link-card b{display:block;font-size:16px}
+.link-card span{color:var(--muted);font-size:13px;word-break:break-all}
+.link-card .arr{margin-inline-start:auto;color:var(--gold2);font-size:20px;flex:none}
+
+/* CV */
+.cv-box{text-align:center;padding:28px 20px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(91,140,255,.08));
+  border:1px solid rgba(212,175,55,.45);box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.cv-box h3{font-size:20px;font-weight:850}
+.cv-box p{color:var(--muted);font-size:14px;line-height:1.65;margin:9px 0 18px}
+.cv-box .btn{width:100%}
+.cv-note{margin-top:12px;font-size:12px;color:var(--muted)}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding-top:30px;line-height:1.8}
+footer .ar{color:var(--gold2);font-weight:700}
+
+/* Bottom nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+  width:min(520px,calc(100% - 24px));height:var(--nav-h);z-index:50;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(10,18,42,.78);border:1px solid var(--stroke);border-radius:24px;
+  backdrop-filter:blur(18px);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--muted);text-decoration:none;font-size:11px;font-weight:700}
+nav a svg{width:22px;height:22px}
+nav a.active{color:var(--gold2)}
+
+#installBtn{display:none;width:100%;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 26px);transform:translate(-50%,20px);
+  background:#101c42;border:1px solid rgba(212,175,55,.5);color:var(--text);
+  padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:650;opacity:0;pointer-events:none;
+  transition:.35s ease;z-index:60;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero reveal in" id="home">
+    <div class="avatar">AA</div>
+    <span class="status"><i></i> Open to opportunities</span>
+    <h1>Abd Alrahman<br><span class="gold">Alsaadi</span></h1>
+    <div class="role">Full-Stack Software Engineer</div>
+    <div class="loc">📍 Damascus, Syria · <span class="ar">دمشق، سوريا</span></div>
+    <p class="tagline">I build secure, scalable web products — Laravel &amp; NestJS backends,
+      React frontends, clean architecture and reliable RESTful APIs.</p>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>Projects</span></div>
+      <div class="stat"><b>10+</b><span>Technologies</span></div>
+      <div class="stat"><b>2026</b><span>IT Graduate</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-gold" href="AbdAlrahmanAlsaadi-CV.pdf" download="AbdAlrahmanAlsaadi-CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+        Download CV</a>
+      <a class="btn btn-ghost" href="https://abdalrahmanalsaadi.github.io/portfolio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg>
+        Portfolio</a>
+    </div>
+    <button class="btn btn-ghost" id="installBtn">⬇ Install this app on your phone</button>
+  </header>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="bar"></span><h2>Skills</h2><span class="ar">المهارات</span></div>
+    <div class="chips">
+      <span class="chip hot">Laravel</span><span class="chip hot">NestJS</span>
+      <span class="chip hot">React</span><span class="chip">TypeScript</span>
+      <span class="chip">PHP</span><span class="chip">JavaScript</span>
+      <span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+      <span class="chip">Prisma ORM</span><span class="chip">RESTful APIs</span>
+      <span class="chip">JWT &amp; RBAC</span><span class="chip">Docker</span>
+      <span class="chip">GitHub Actions CI/CD</span><span class="chip">Firebase FCM</span>
+      <span class="chip">Swagger / OpenAPI</span><span class="chip">Teamwork &amp; Collaboration</span>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span>Laravel / PHP</span><div class="track"><div class="fill" data-w="92"></div></div><em>92%</em></div>
+      <div class="bar-row"><span>React / JS</span><div class="track"><div class="fill" data-w="85"></div></div><em>85%</em></div>
+      <div class="bar-row"><span>NestJS / TS</span><div class="track"><div class="fill" data-w="82"></div></div><em>82%</em></div>
+      <div class="bar-row"><span>Databases</span><div class="track"><div class="fill" data-w="88"></div></div><em>88%</em></div>
+      <div class="bar-row"><span>DevOps / CI-CD</span><div class="track"><div class="fill" data-w="78"></div></div><em>78%</em></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="bar"></span><h2>Projects</h2><span class="ar">المشاريع</span></div>
+
+    <article class="proj featured">
+      <div class="top"><h3>Apartment Booking Backend</h3><span class="badge">Featured · Live</span></div>
+      <p>Production-style NestJS REST API: tenant/owner registration with admin approval,
+        conflict-free bookings via PostgreSQL transactions &amp; advisory locks, JWT + RBAC,
+        reviews, favorites, messaging and Firebase push notifications. Deployed with Docker
+        and a GitHub Actions CI/CD pipeline.</p>
+      <div class="tags"><span class="tag">NestJS</span><span class="tag">TypeScript</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Prisma</span>
+        <span class="tag">Docker</span><span class="tag">CI/CD</span></div>
+      <div class="links">
+        <a class="live" href="https://apartment-booking-api-3vds.onrender.com/api/docs" target="_blank" rel="noopener">▶ Live API Docs</a>
+        <a href="https://github.com/AbdAlrahmanAlsaadi/apartment-booking-nestjs" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="top"><h3>Construction Finishing Management</h3></div>
+      <p>Scalable Laravel platform for project planning, resources, contracts and financial
+        tracking, with AI-assisted decision support and role-based access control.</p>
+      <div class="tags"><span class="tag">Laravel</span><span class="tag">PHP</span>
+        <span class="tag">MySQL</span><span class="tag">AI APIs</span><span class="tag">RBAC</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="top"><h3>Complaint Management System</h3></div>
+      <p>Secure Laravel API for citizen complaints: Sanctum auth, Spatie permissions,
+        audit logging, Redis caching and real-time FCM notifications.</p>
+      <div class="tags"><span class="tag">Laravel</span><span class="tag">Sanctum</span>
+        <span class="tag">Redis</span><span class="tag">FCM</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="top"><h3>Shipping &amp; Logistics System</h3></div>
+      <p>Multi-center shipment lifecycle platform with geolocation-based assignment,
+        QR/barcode verification, Stripe payments and queued async processing.</p>
+      <div class="tags"><span class="tag">Laravel</span><span class="tag">Stripe</span>
+        <span class="tag">Pusher</span><span class="tag">Queues</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="top"><h3>Pharmacy Management App</h3></div>
+      <p>Responsive React web app for pharmacy operations and medication inventory,
+        built with reusable modular components integrated with RESTful APIs.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">React Router</span>
+        <span class="tag">REST API</span></div>
+      <div class="links">
+        <a href="https://github.com/AbdAlrahmanAlsaadi/PharmacyWeb" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links" class="reveal">
+    <div class="sec-head"><span class="bar"></span><h2>Links</h2><span class="ar">روابطي</span></div>
+
+    <a class="link-card" href="https://github.com/AbdAlrahmanAlsaadi" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#f3d67b"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2.03c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.67.41.36 1.08 0 2.15-.01.74.01 1.67-.01.55.36 1.1.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+      <span><b>GitHub</b><span>github.com/AbdAlrahmanAlsaadi</span></span><span class="arr">›</span>
+    </a>
+
+    <a class="link-card" href="https://abdalrahmanalsaadi.github.io/portfolio" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d67b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></span>
+      <span><b>Portfolio Website</b><span>abdalrahmanalsaadi.github.io/portfolio</span></span><span class="arr">›</span>
+    </a>
+
+    <a class="link-card" href="https://apartment-booking-api-3vds.onrender.com/api/docs" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d67b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
+      <span><b>Live NestJS API</b><span>apartment-booking-api-3vds.onrender.com</span></span><span class="arr">›</span>
+    </a>
+
+    <a class="link-card" href="#" id="shareBtn">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d67b" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg></span>
+      <span><b>Share my profile</b><span>Send my portfolio to anyone</span></span><span class="arr">›</span>
+    </a>
+  </section>
+
+  <!-- CV -->
+  <section id="cv" class="reveal">
+    <div class="sec-head"><span class="bar"></span><h2>My CV</h2><span class="ar">سيرتي الذاتية</span></div>
+    <div class="cv-box">
+      <h3>Abd Alrahman Alsaadi — CV</h3>
+      <p>Full-Stack Software Engineer · Laravel, NestJS, React<br>
+        Latest updated version, ready to download and share.</p>
+      <a class="btn btn-gold" href="AbdAlrahmanAlsaadi-CV.pdf" download="AbdAlrahmanAlsaadi-CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+        Download CV (PDF)</a>
+      <div class="cv-note">Works offline after first open · يعمل دون إنترنت بعد أول فتح</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="ar">عبد الرحمن السعدي</span> · Full-Stack Software Engineer<br>
+    Damascus, Syria — Built with pride ✨
+  </footer>
+</div>
+
+<nav>
+  <a href="#home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+  <a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Skills</a>
+  <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>Projects</a>
+  <a href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg>Links</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// Reveal on scroll + skill bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+    io.unobserve(e.target);}
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Bottom nav active state
+const secs=['home','skills','projects','links'];
+const navLinks=document.querySelectorAll('nav a');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }
+}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(id=>{const el=document.getElementById(id);if(el)io2.observe(el);});
+
+// Toast
+const toast=document.getElementById('toast');let toastT;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),2600);}
+
+// Share
+document.getElementById('shareBtn').addEventListener('click',async e=>{
+  e.preventDefault();
+  const data={title:'Abd Alrahman Alsaadi — Full-Stack Software Engineer',
+    text:'Check out my portfolio and projects:',
+    url:'https://abdalrahmanalsaadi.github.io/portfolio'};
+  if(navigator.share){try{await navigator.share(data);}catch(_){}}
+  else{await navigator.clipboard.writeText(data.url);showToast('Portfolio link copied ✓');}
+});
+
+// CV download feedback
+document.querySelectorAll('a[download]').forEach(a=>
+  a.addEventListener('click',()=>showToast('Downloading CV… ✓')));
+
+// PWA install prompt
+let deferredPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;installBtn.style.display='flex';
+});
+installBtn.addEventListener('click',async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  const choice=await deferredPrompt.userChoice;
+  if(choice.outcome==='accepted')showToast('App installed ✓');
+  deferredPrompt=null;installBtn.style.display='none';
+});
+
+// Service worker (offline)
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
